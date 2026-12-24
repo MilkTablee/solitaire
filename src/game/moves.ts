@@ -1,4 +1,4 @@
-import type { Card } from './cards.ts'
+import { SUITS, type Card } from './cards.ts'
 import type { GameState } from './state.ts'
 
 export type PileRef =
@@ -6,7 +6,7 @@ export type PileRef =
     | { kind: 'foundation'; index: number }
     | { kind: 'tableau'; index: number }
 
-function getPile(state: GameState, ref: PileRef): Card[] {
+export function getPile(state: GameState, ref: PileRef): Card[] {
     if (ref.kind === 'waste') return state.waste
     if (ref.kind === 'foundation') return state.foundations[ref.index]
     return state.tableau[ref.index]
@@ -30,10 +30,8 @@ function fitsColumn(card: Card, column: Card[]): boolean {
     return isRed(card) !== isRed(top) && card.rank === top.rank - 1
 }
 
-function fitsFoundation(card: Card, foundation: Card[]): boolean {
-    const top = foundation.at(-1)
-    if (!top) return card.rank === 1
-    return card.suit === top.suit && card.rank === top.rank + 1
+function fitsFoundation(card: Card, foundation: Card[], index: number): boolean {
+    return card.suit === SUITS[index] && card.rank === foundation.length + 1
 }
 
 function flipTop(pile: Card[]): Card[] {
@@ -57,7 +55,7 @@ export function moveCards(
     if (count > 1 && (from.kind !== 'tableau' || to.kind !== 'tableau')) return null
     if (to.kind === 'waste') return null
     if (to.kind === 'tableau' && !fitsColumn(moving[0], target)) return null
-    if (to.kind === 'foundation' && !fitsFoundation(moving[0], target)) return null
+    if (to.kind === 'foundation' && !fitsFoundation(moving[0], target, to.index)) return null
 
     const withoutCards = replacePile(state, from, flipTop(source.slice(0, -count)))
     return replacePile(withoutCards, to, [...target, ...moving])

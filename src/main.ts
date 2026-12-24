@@ -1,8 +1,10 @@
 import './style.css'
-import { createDeck, shuffle } from './game/cards.ts'
+import { newGame, play, undo } from './game/game.ts'
 import { drawFromStock } from './game/moves.ts'
-import { deal } from './game/state.ts'
 
-const game = deal(shuffle(createDeck()))
-console.log('Dealt', game)
-console.log('After turning over one card', drawFromStock(game))
+const started = newGame()
+const drawn = play(started, drawFromStock(started.state))
+const undone = undo(drawn)
+console.log('Waste after turning over a card:', drawn.state.waste.length)
+console.log('Waste after Undo:', undone.state.waste.length)
+console.log('Back to the exact start:', undone.state === started.state)

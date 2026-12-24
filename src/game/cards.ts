@@ -1,4 +1,4 @@
-export const SUITS = ['spades', 'hearts', 'diamonds', 'clubs'] as const
+export const SUITS = ['spades', 'hearts', 'clubs', 'diamonds'] as const
 export const RANKS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13] as const
 
 export type Suit = (typeof SUITS)[number]
