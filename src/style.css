@@ -9,6 +9,11 @@
 body {
   margin: 0;
   background: #0b6b3b;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
 
 .table {

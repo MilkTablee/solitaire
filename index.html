@@ -8,6 +8,14 @@
   </head>
   <body>
     <div id="app"></div>
+    <dialog id="new-game-dialog">
+      <h1>Start a new game?</h1>
+      <p>The game you are playing will end.</p>
+      <form method="dialog">
+        <button class="primary">Keep Playing</button>
+        <button class="secondary" id="confirm-new-game">New Game</button>
+      </form>
+    </dialog>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

@@ -1,4 +1,5 @@
 import { SUITS, type Card } from '../game/cards.ts'
+import type { PileRef } from '../game/moves.ts'
 import type { GameState } from '../game/state.ts'
 
 const RANK_LABELS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K']
@@ -72,5 +73,20 @@ export function drawTable(state: GameState): void {
         columns[index].style.setProperty('--face-down', String(faceDown))
         columns[index].style.setProperty('--face-up', String(pile.length - faceDown))
         columns[index].replaceChildren(...pile.map(getCardElement))
+    })
+}
+
+export function onStockTap(handler: () => void): void {
+    stock.addEventListener('click', handler)
+}
+
+export function onCardTap(handler: (from: PileRef, count: number) => void): void {
+    waste.addEventListener('click', () => handler({ kind: 'waste' }, 1))
+    columns.forEach((column, index) => {
+        column.addEventListener('click', (event) => {
+            const cards = [...column.children]
+            const position = cards.findIndex((card) => card.contains(event.target as Node))
+            if (position >= 0) handler({ kind: 'tableau', index }, cards.length - position)
+        })
     })
 }
