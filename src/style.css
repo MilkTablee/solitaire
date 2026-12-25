@@ -1,5 +1,143 @@
+:root {
+  --edge: 16px;
+  --top: 24px;
+  --gap: 9px;
+  --card-width: min((100vw - 2 * var(--edge) - 8 * var(--gap)) / 8, 17.5dvh);
+  --card-height: min(var(--card-width) * 1.4, 22.5dvh);
+}
+
 body {
   margin: 0;
-  min-height: 100vh;
-  background: #0b6b3a;
+  background: #0b6b3b;
+}
+
+.table {
+  box-sizing: border-box;
+  height: 100dvh;
+  padding: var(--top) var(--edge) var(--edge);
+  display: grid;
+  grid-template-columns: repeat(7, var(--card-width)) calc(var(--card-width) + var(--gap));
+  grid-template-rows: var(--card-height) 1fr;
+  gap: var(--edge) var(--gap);
+  justify-content: center;
+}
+
+.foundation {
+  grid-row: 1;
+  grid-column: calc(var(--index) + 1);
+}
+
+.waste {
+  grid-row: 1;
+  grid-column: 7;
+}
+
+.stock {
+  grid-row: 1;
+  grid-column: 8;
+  justify-self: end;
+}
+
+/* Long columns squeeze closer together so they always fit on the screen. */
+.column {
+  --space: calc(100dvh - var(--top) - 2 * var(--edge) - 2 * var(--card-height));
+  --step: min(
+    var(--card-height) * 0.26,
+    (var(--space) - var(--face-down) * 7px) / max(1, var(--face-up) - 1)
+  );
+  --face-down-step: min(
+    var(--card-height) * 0.106,
+    (var(--space) - (var(--face-up) - 1) * var(--step)) / max(1, var(--face-down))
+  );
+  grid-row: 2;
+  grid-column: calc(var(--index) + 1);
+}
+
+.pile {
+  position: relative;
+  width: var(--card-width);
+}
+
+.pile::before {
+  content: '';
+  position: absolute;
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--card-height);
+  border: 3px solid rgb(255 255 255 / 0.5);
+  border-radius: 10px;
+}
+
+.empty-suit {
+  position: absolute;
+  top: calc(var(--card-height) * 0.32);
+  left: 25%;
+  width: 50%;
+  height: calc(var(--card-height) * 0.36);
+  filter: brightness(0) invert(1);
+  opacity: 0.5;
+}
+
+.card {
+  position: relative;
+  box-sizing: border-box;
+  height: var(--card-height);
+  background: #fff;
+  border: 1px solid #858d88;
+  border-radius: 10px;
+  color: #111;
+}
+
+.hearts,
+.diamonds {
+  color: #d40000;
+}
+
+.column .card:not(:last-child) {
+  margin-bottom: calc(var(--step) - var(--card-height));
+}
+
+.column .face-down:not(:last-child) {
+  margin-bottom: calc(var(--face-down-step) - var(--card-height));
+}
+
+.face-down {
+  background: #1f4fa3;
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.35);
+}
+
+.face-down > * {
+  display: none;
+}
+
+.rank {
+  position: absolute;
+  top: -1px;
+  left: 6px;
+  font: bold calc(var(--card-height) * 0.247) / 1 Arial, sans-serif;
+  letter-spacing: -0.06em;
+}
+
+.corner {
+  position: absolute;
+  top: 3px;
+  right: 5px;
+  width: calc(var(--card-height) * 0.176);
+}
+
+.pip {
+  position: absolute;
+  top: 38%;
+  left: 50%;
+  width: calc(var(--card-height) * 0.45);
+  translate: -50%;
+}
+
+.picture {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  height: 71%;
+  translate: -50%;
 }
