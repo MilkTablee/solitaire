@@ -154,7 +154,7 @@ button {
   padding: 0;
   border: 3px solid;
   border-radius: 16px;
-  font: bold 28px / 1.1 Arial, sans-serif;
+  font: bold 30px / 1.1 'Atkinson Hyperlegible', Arial, sans-serif;
 }
 
 .primary {
@@ -187,6 +187,10 @@ button {
   justify-content: space-between;
 }
 
+.buttons .secondary {
+  font-size: 28px;
+}
+
 dialog {
   box-sizing: border-box;
   width: 724px;
@@ -195,7 +199,7 @@ dialog {
   border: 0;
   border-radius: 22px;
   color: #111;
-  font-family: Arial, sans-serif;
+  font-family: 'Atkinson Hyperlegible', Arial, sans-serif;
   text-align: center;
 }
 
@@ -212,6 +216,7 @@ dialog h1 {
 dialog p {
   margin: 0 0 48px;
   font-size: 30px;
+  line-height: 1.35;
 }
 
 dialog form {
@@ -223,4 +228,8 @@ dialog button {
   width: 272px;
   height: 100px;
   font-size: 34px;
+}
+
+dialog .secondary {
+  border-color: #053d21;
 }
