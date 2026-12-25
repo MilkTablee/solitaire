@@ -146,3 +146,81 @@ body {
   height: 71%;
   translate: -50%;
 }
+
+
+button {
+  box-sizing: border-box;
+  height: 84px;
+  padding: 0;
+  border: 3px solid;
+  border-radius: 16px;
+  font: bold 28px / 1.1 Arial, sans-serif;
+}
+
+.primary {
+  background: #ffcb3d;
+  border-color: #ffcb3d;
+  color: #1a1a1a;
+}
+
+.primary:disabled {
+  background: transparent;
+  border-color: rgb(255 255 255 / 0.5);
+  color: #fff;
+}
+
+.secondary {
+  background: #053d21;
+  border-color: #fff;
+  color: #fff;
+}
+
+.buttons {
+  grid-row: 2;
+  grid-column: 8;
+  justify-self: end;
+  box-sizing: border-box;
+  width: var(--card-width);
+  padding-top: 17dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+dialog {
+  box-sizing: border-box;
+  width: 724px;
+  max-width: 90vw;
+  padding: 52px 48px 48px;
+  border: 0;
+  border-radius: 22px;
+  color: #111;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+dialog::backdrop {
+  background: rgb(0 20 10 / 0.66);
+}
+
+dialog h1 {
+  margin: 0 0 18px;
+  font-size: 54px;
+  line-height: 1.1;
+}
+
+dialog p {
+  margin: 0 0 48px;
+  font-size: 30px;
+}
+
+dialog form {
+  display: flex;
+  justify-content: space-between;
+}
+
+dialog button {
+  width: 272px;
+  height: 100px;
+  font-size: 34px;
+}
