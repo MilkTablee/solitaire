@@ -2,10 +2,11 @@ import '@fontsource/atkinson-hyperlegible/latin-400.css'
 import '@fontsource/atkinson-hyperlegible/latin-700.css'
 import './style.css'
 import { newGame, play, undo, type Game } from './game/game.ts'
-import { drawFromStock } from './game/moves.ts'
+import { drawFromStock, moveCards } from './game/moves.ts'
 import { tapCards } from './game/tap.ts'
 import { buttons, newGameButton, undoButton } from './ui/buttons.ts'
-import { drawTable, onCardTap, onStockTap, table } from './ui/table.ts'
+import { onCardPress } from './ui/drag.ts'
+import { drawTable, onStockTap, table } from './ui/table.ts'
 
 const dialog = document.querySelector<HTMLDialogElement>('#new-game-dialog')!
 const confirmButton = document.querySelector<HTMLButtonElement>('#confirm-new-game')!
@@ -22,7 +23,11 @@ table.append(buttons)
 document.querySelector('#app')!.append(table)
 
 onStockTap(() => update(play(game, drawFromStock(game.state))))
-onCardTap((from, count) => update(play(game, tapCards(game.state, from, count))))
+onCardPress({
+    tap: (from, count) => update(play(game, tapCards(game.state, from, count))),
+    canMove: (from, count, to) => moveCards(game.state, from, count, to) !== null,
+    move: (from, count, to) => update(play(game, moveCards(game.state, from, count, to))),
+})
 undoButton.addEventListener('click', () => update(undo(game)))
 newGameButton.addEventListener('click', () => dialog.showModal())
 confirmButton.addEventListener('click', () => update(newGame()))

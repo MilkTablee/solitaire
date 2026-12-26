@@ -16,6 +16,7 @@ function createImage(className: string, name: string): HTMLImageElement {
     image.className = className
     image.src = imageUrls[`../assets/cards/${name}.svg`]
     image.alt = ''
+    image.draggable = false
     return image
 }
 
@@ -57,15 +58,27 @@ const waste = createPile('waste')
 const stock = createPile('stock')
 const columns = Array.from({ length: 7 }, (_, index) => createPile('column', index))
 
+export interface Pile {
+    ref: PileRef
+    element: HTMLElement
+}
+
+export const dropPiles: Pile[] = [
+    ...foundations.map((element, index): Pile => ({ ref: { kind: 'foundation', index }, element })),
+    ...columns.map((element, index): Pile => ({ ref: { kind: 'tableau', index }, element })),
+]
+
+const cardPiles: Pile[] = [{ ref: { kind: 'waste' }, element: waste }, ...dropPiles]
+
 export const table = document.createElement('main')
 table.className = 'table'
 table.append(...foundations, waste, stock, ...columns)
 
 export function drawTable(state: GameState): void {
     state.foundations.forEach((pile, index) => {
-        foundations[index].replaceChildren(emptySuits[index], ...pile.slice(-1).map(getCardElement))
+        foundations[index].replaceChildren(emptySuits[index], ...pile.slice(-2).map(getCardElement))
     })
-    waste.replaceChildren(...state.waste.slice(-1).map(getCardElement))
+    waste.replaceChildren(...state.waste.slice(-2).map(getCardElement))
     stock.replaceChildren(...state.stock.slice(-1).map(getCardElement))
 
     state.tableau.forEach((pile, index) => {
@@ -76,17 +89,14 @@ export function drawTable(state: GameState): void {
     })
 }
 
-export function onStockTap(handler: () => void): void {
-    stock.addEventListener('click', handler)
+export function findCards(target: Element): { from: PileRef, cards: HTMLElement[] } | null {
+    const card = target.closest<HTMLElement>('.card:not(.face-down)')
+    const pile = cardPiles.find(({ element }) => element === card?.parentElement)
+    if (!card || !pile) return null
+    const cards = [...pile.element.querySelectorAll<HTMLElement>('.card')]
+    return { from: pile.ref, cards: cards.slice(cards.indexOf(card)) }
 }
 
-export function onCardTap(handler: (from: PileRef, count: number) => void): void {
-    waste.addEventListener('click', () => handler({ kind: 'waste' }, 1))
-    columns.forEach((column, index) => {
-        column.addEventListener('click', (event) => {
-            const cards = [...column.children]
-            const position = cards.findIndex((card) => card.contains(event.target as Node))
-            if (position >= 0) handler({ kind: 'tableau', index }, cards.length - position)
-        })
-    })
+export function onStockTap(handler: () => void): void {
+    stock.addEventListener('pointerup', handler)
 }

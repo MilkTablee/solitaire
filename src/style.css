@@ -25,6 +25,7 @@ body {
   grid-template-rows: var(--card-height) 1fr;
   gap: var(--edge) var(--gap);
   justify-content: center;
+  touch-action: none;
 }
 
 .foundation {
@@ -93,6 +94,12 @@ body {
   color: #111;
 }
 
+.foundation .card,
+.waste .card {
+  position: absolute;
+  width: 100%;
+}
+
 .hearts,
 .diamonds {
   color: #d40000;
@@ -147,6 +154,19 @@ body {
   translate: -50%;
 }
 
+.dragging {
+  z-index: 1;
+  scale: 1.06;
+}
+
+.dragging:last-child {
+  box-shadow: 0 22px 22px rgb(0 0 0 / 0.5);
+}
+
+.landing .card:last-child,
+.landing:not(:has(.card))::before {
+  box-shadow: 0 0 0 6px #ffcb3d;
+}
 
 button {
   box-sizing: border-box;
