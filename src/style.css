@@ -253,3 +253,49 @@ dialog button {
 dialog .secondary {
   border-color: #053d21;
 }
+
+.win-screen {
+  --card-height: 32dvh;
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7dvh;
+  background: #0b6b3b;
+}
+
+.win-screen[hidden] {
+  display: none;
+}
+
+.win-screen h1 {
+  margin: 0;
+  color: #fff;
+  font: bold 14dvh / 1 'Atkinson Hyperlegible', Arial, sans-serif;
+}
+
+.kings {
+  display: flex;
+  gap: 40px;
+  padding: 0 12px 12px 0;
+}
+
+.kings .card {
+  width: calc(var(--card-height) * 0.715);
+  border-radius: 14px;
+  box-shadow:
+    4px 4px 0 -1px #fff,
+    4px 4px 0 0 #858d88,
+    8px 8px 0 -1px #fff,
+    8px 8px 0 0 #858d88,
+    12px 12px 0 -1px #fff,
+    12px 12px 0 0 #858d88;
+}
+
+.win-screen button {
+  width: 360px;
+  height: 108px;
+  font-size: 46px;
+}

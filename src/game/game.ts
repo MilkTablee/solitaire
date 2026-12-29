@@ -20,3 +20,7 @@ export function undo(game: Game): Game {
     if (!previous) return game
     return { state: previous, past: game.past.slice(0, -1) }
 }
+
+export function isWon(state: GameState): boolean {
+    return state.foundations.every((pile) => pile.length === 13)
+}

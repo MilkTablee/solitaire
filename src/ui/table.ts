@@ -20,7 +20,7 @@ function createImage(className: string, name: string): HTMLImageElement {
     return image
 }
 
-function createCard({ suit, rank }: Card): HTMLElement {
+export function createCard({ suit, rank }: Card): HTMLElement {
     const label = document.createElement('span')
     label.className = 'rank'
     label.textContent = RANK_LABELS[rank - 1]

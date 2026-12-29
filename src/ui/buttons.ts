@@ -1,4 +1,4 @@
-function createButton(className: string, label: string): HTMLButtonElement {
+export function createButton(className: string, label: string): HTMLButtonElement {
     const button = document.createElement('button')
     button.className = className
     button.textContent = label
