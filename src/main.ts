@@ -38,3 +38,5 @@ confirmButton.addEventListener('click', () => update(newGame()))
 playAgainButton.addEventListener('click', () => update(newGame()))
 
 update(loadGame() ?? newGame())
+
+if (import.meta.env.PROD) navigator.serviceWorker?.register('./sw.js')
